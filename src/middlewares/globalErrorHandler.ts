@@ -39,6 +39,29 @@ function errorHandler(err: any,
 
     }
 
+    else if (err instanceof Prisma.PrismaClientUnknownRequestError) {
+        statusCode = 500;
+        errorMessage = "Error occurred during query execution"
+    }
+
+    else if (err instanceof Prisma.PrismaClientRustPanicError) {
+        statusCode = 500;
+        errorMessage = "PANIC: internal error: entered unreachable code"
+    }
+
+    else if (err instanceof Prisma.PrismaClientInitializationError) {
+        if (err.errorCode === "P1000") {
+            statusCode = 401;
+            errorMessage = "Authentication failed. Please check your credentials."
+        }
+
+    }
+
+    else if (err.errorCode === "P1001") {
+        statusCode = 400;
+        errorMessage = "Can't reach database server"
+    }
+
 
     res.status(statusCode)
     res.json({
