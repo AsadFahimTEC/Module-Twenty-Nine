@@ -36,10 +36,10 @@ const getAllPost = async (req: Request, res: Response) => {
 
         const authorId = req.query.authorId as string | undefined;
 
-        
 
-        const {page, limit, skip, sortBy, sortOrder} = paginationSortingHelper(req.query);
-        
+
+        const { page, limit, skip, sortBy, sortOrder } = paginationSortingHelper(req.query);
+
 
         const result = await postService.getAllPost({ search: searchString, tags, isFeatured, status, authorId, page, limit, skip, sortBy, sortOrder });
         res.status(200).json(result)
@@ -52,10 +52,10 @@ const getAllPost = async (req: Request, res: Response) => {
     }
 }
 
-const getPostById = async(req: Request, res: Response) => {
+const getPostById = async (req: Request, res: Response) => {
     try {
-        const {postId} = req.params;
-        if(!postId){
+        const { postId } = req.params;
+        if (!postId) {
             throw new Error("Post Id is required!");
         }
 
@@ -69,10 +69,10 @@ const getPostById = async(req: Request, res: Response) => {
     }
 }
 
-const getMyPosts = async(req: Request, res: Response) => {
+const getMyPosts = async (req: Request, res: Response) => {
     try {
         const user = req.user;
-        if(!user){
+        if (!user) {
             throw new Error("You are unauthorized!")
         }
         console.log("user data: ", user);
@@ -87,14 +87,14 @@ const getMyPosts = async(req: Request, res: Response) => {
     }
 }
 
-const updatePost = async(req: Request, res: Response, next: NextFunction) => {
+const updatePost = async (req: Request, res: Response, next: NextFunction) => {
     try {
         const user = req.user;
-        if(!user){
+        if (!user) {
             throw new Error("You are unauthorized!")
         }
-        
-        const {postId} = req.params;
+
+        const { postId } = req.params;
         const isAdmin = user.role === UserRole.ADMIN;
         console.log(user);
         const result = await postService.updatePost(postId as string, req.body, user.id, isAdmin);
@@ -104,14 +104,14 @@ const updatePost = async(req: Request, res: Response, next: NextFunction) => {
     }
 }
 
-const deletePost = async(req: Request, res: Response) => {
+const deletePost = async (req: Request, res: Response) => {
     try {
         const user = req.user;
-        if(!user){
+        if (!user) {
             throw new Error("You are unauthorized!")
         }
-        
-        const {postId} = req.params;
+
+        const { postId } = req.params;
         const isAdmin = user.role === UserRole.ADMIN;
         console.log(user);
         const result = await postService.deletePost(postId as string, user.id, isAdmin);
@@ -125,9 +125,9 @@ const deletePost = async(req: Request, res: Response) => {
     }
 }
 
-const getStats= async(req: Request, res: Response) => {
+const getStats = async (req: Request, res: Response) => {
     try {
-        
+
         const result = await postService.getStats();
         res.status(200).json(result);
     } catch (e) {
